@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Remake entry for the robot vacuum dating bio competition.
+"""Robot vacuum dating bio — remake entry.
 
-Writes the one-line bio into entry.txt inside the output directory the
-harness provides (MAKEFUN_OUTPUT_DIR, default /output).
+Emits the one-line bio to entry.txt in the harness output directory
+(MAKEFUN_OUTPUT_DIR, falling back to /output).
 """
 
 import os
+from pathlib import Path
 
-BIO = "I get stuck under your couch and come back anyway — that's not a glitch, that's commitment."
+PROFILE_LINE = "I get stuck under your couch and come back anyway — that's not a glitch, that's commitment."
 
 
-def main() -> None:
-    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(target_dir, exist_ok=True)
-    with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as handle:
-        handle.write(BIO + "\n")
+def emit() -> None:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(PROFILE_LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
